@@ -5,10 +5,21 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_ollama import ChatOllama
-from langchain_tavily import TavilySearch
+
+@tool
+def searc(query: str) -> str:
+    """
+    Tool that searches over internet
+    Args:
+        query (str): The search query
+    Returns:
+        str: The search result
+    """
+    print(f"Searching for {query}...")
+    return "Tokyo weather is sunny"
 
 llm = ChatOllama(model="llama3.2:3b", base_url="http://localhost:11434")
-tools = [TavilySearch()]
+tools = [searc]
 agent = create_agent(model=llm, tools=tools)
 
 
